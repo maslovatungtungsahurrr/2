@@ -1,0 +1,14 @@
+[
+  {
+    "username": "builder1",
+    "password": "12345",
+    "name": "Андрей Строитель",
+    "email": "andrey@stroyshop.kz"
+  },
+  {
+    "username": "mariya",
+    "password": "2025",
+    "name": "Мария",
+    "email": "mariya@example.com"
+  }
+]

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>СтройМаркет — Личный кабинет</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" id="auth-card" aria-live="polite">
+      <!-- LOGIN VIEW -->
+      <div id="login-view" class="view">
+        <div class="left-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <!-- simple construction icon -->
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="12" width="20" height="8" rx="1.5" fill="#FFD66B"/>
+              <path d="M6 12V6l6-3 6 3v6" stroke="#072540" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 12v-4" stroke="#072540" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="logo">СтройМаркет</h1>
+            <p class="tag">Интернет-магазин строительных товаров</p>
+          </div>
+        </div>
+
+        <form id="login-form" class="login-form" autocomplete="off" novalidate>
+          <h2>Вход в личный кабинет</h2>
+          <label class="field">
+            <span>Логин</span>
+            <input id="username" name="username" required type="text" placeholder="Введите логин" />
+          </label>
+
+          <label class="field">
+            <span>Пароль</span>
+            <div class="password-row">
+              <input id="password" name="password" required type="password" placeholder="Введите пароль" />
+              <button type="button" id="toggle-pass" class="icon-btn" aria-label="Показать пароль">👁️</button>
+            </div>
+          </label>
+
+          <div class="actions">
+            <button id="btn-login" type="submit" class="btn primary">Войти</button>
+            <button id="demo-fill" type="button" class="btn ghost">Демо-учет</button>
+          </div>
+
+          <p id="error-msg" class="error" role="status" aria-hidden="true"></p>
+        </form>
+
+        <p class="note">Тема: тёмно-синяя + светло-жёлтая. Проект: мини-магазин стройматериалов.</p>
+      </div>
+
+      <!-- CABINET / SHOP VIEW -->
+      <div id="cabinet-view" class="view hidden">
+        <header class="cabinet-top">
+          <div class="user-info">
+            <div id="avatar" class="avatar" aria-hidden="true"></div>
+            <div>
+              <div id="cabinet-greeting" class="greet">Здравствуйте, Пользователь!</div>
+              <div id="cabinet-email" class="muted">email@example.com</div>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <button id="btn-orders" class="btn ghost small">Мои заказы</button>
+            <button id="btn-favs" class="btn ghost small">Избранное</button>
+            <button id="cart-toggle" class="cart-btn" aria-label="Открыть корзину">
+              <span class="cart-icon">🛒</span>
+              <span id="cart-count" class="cart-count">0</span>
+            </button>
+            <button id="btn-logout" class="btn ghost">Выйти</button>
+          </div>
+        </header>
+
+        <section class="shop-layout">
+          <aside class="filters">
+            <h3>Категории</h3>
+            <ul>
+              <li><button class="filter-btn active" data-cat="all">Все</button></li>
+              <li><button class="filter-btn" data-cat="cement">Цемент</button></li>
+              <li><button class="filter-btn" data-cat="brick">Кирпич</button></li>
+              <li><button class="filter-btn" data-cat="tools">Инструменты</button></li>
+              <li><button class="filter-btn" data-cat="electro">Электрика</button></li>
+            </ul>
+
+            <div class="promo">
+              <h4>Скидка недели</h4>
+              <p><strong>—10%</strong> на молотки и инструменты.</p>
+            </div>
+          </aside>
+
+          <main class="products-area">
+            <div class="section-header">
+              <h2>Популярные товары</h2>
+              <div class="sort">
+                <label>Сортировать:</label>
+                <select id="sort-select">
+                  <option value="popular">По популярности</option>
+                  <option value="price-asc">Цена ↑</option>
+                  <option value="price-desc">Цена ↓</option>
+                </select>
+              </div>
+            </div>
+
+            <ul id="products-list" class="products-grid" aria-live="polite">
+              <!-- JS генерирует карточки -->
+            </ul>
+          </main>
+        </section>
+
+        <!-- CART SIDEBAR (modal) -->
+        <div id="cart-panel" class="cart-panel hidden" role="dialog" aria-modal="true" aria-label="Корзина">
+          <header class="cart-header">
+            <h3>Ваша корзина</h3>
+            <button id="close-cart" class="icon-btn" aria-label="Закрыть корзину">✖</button>
+          </header>
+
+          <div id="cart-items" class="cart-items">
+            <!-- items -->
+          </div>
+
+          <footer class="cart-footer">
+            <div class="totals">
+              <div>Итого:</div>
+              <div id="cart-total" class="total-value">0 ₽</div>
+            </div>
+            <div class="cart-actions">
+              <button id="checkout-btn" class="btn primary">Оформить заказ</button>
+              <button id="clear-cart" class="btn ghost">Очистить</button>
+            </div>
+          </footer>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
